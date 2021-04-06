@@ -16,7 +16,7 @@
 
 **--dualmode etc** will mine Mine ETH on 8G cards while mining ETC on 4G cards. Examples :`lolMiner --algo ETHASH --pool eth.2miners.com:2020 --user 0x155da78b788ab54bea1340c10a5422a8ae88142f --dualmode etc --dualstratum 0x155da78b788ab54bea1340c10a5422a8ae88142f@etc.2miners.com:1010`
 
-**--ethstratum arg** arg = `ETHPROXY` or `ETHV1`, this  Ethash stratum mode. Available options: ETHPROXY: Ethereum Proxy and ETHV1: EthereumStratum/1.0.0 (Nicehash), when you are mining in dual mode, you can select `--ethstratum ETHPROXY,ETHV1`, that will make that the 2nd connection the ETH or ETC will use the Nicehash connection. Useful to mine dual mining ETH + ZIL when the ETH pool is Nicehash.
+**--ethstratum arg** arg = `ETHPROXY` or `ETHV1`, this  Ethash stratum mode. Available options: `ETHPROXY`: Ethereum Proxy and `ETHV1`: EthereumStratum/1.0.0 (Nicehash), when you are mining in dual mode, you can select `--ethstratum ETHPROXY,ETHV1`, that will make that the 2nd connection the ETH or ETC will use the Nicehash connection. Useful to mine dual mining ETH + ZIL when the ETH pool is Nicehash.
 
 **--4g-alloc-size arg** arg sets the DAG size (in MByte) the miner is allowed to use on 4G cards. Can be a comma separated list of values for each card. Suggested values in Linux: 4080, 4078, 4076, 4074, 4072, 4070, 4068, 4064, 4062. The higher value the most performance.
 
