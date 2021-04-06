@@ -133,6 +133,11 @@ Start mining BeamHash I with personalization for DEFIs on sunpool:
 * When you have the Zombie-tune Value and --4g-alloc-size 4080 :
 `lolMiner --algo ETHASH --pool eth.2miners.com:2020 --user 0x155da78b788ab54bea1340c10a5422a8ae88142f.WorkerName --4g-alloc-size 4080 --zombie-tune 15.25`
 
-**--mode arg** arg can be `a` or `b`. `b` is by default, a low Watts kernel for mining with Nvidia with CUDA. It can have comma separated values for configuring multiple cards differently. mode `a` maximize Mhs and mode `b` has fewer Mhs but with an import improve in Watts. This particular mode has to be used in combination with Fix Clock. 
+**--mode arg** arg can be `a` or `b`. `b` is by default, a low Watts kernel for mining with Nvidia with CUDA. It can have comma separated values for configuring multiple cards differently. mode `a` maximize Mhs and mode `b` has fewer Mhs but with an import improve in Watts. This particular mode has to be used in combination with Fix Clock. AMD Cards should be `a`. Example:
+
+`lolMiner --algo ETHASH --pool eth.2miners.com:2020 --user 0x155da78b788ab54bea1340c10a5422a8ae88142f.WorkerName --mode a,b,b,a,a`
+
+That will select for GPU 0,3,4 the Kernel Mode `a` and GPU 1,2 will be `b`.
+ 
 
                                         
