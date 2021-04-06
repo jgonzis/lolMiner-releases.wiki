@@ -36,10 +36,10 @@ Parameter | Algorithm
 | ETHASH | Ethash   |
 | ZEL | ZelHash |
 
-Note that you always can call `lolMiner --list-algos` to get a list of all supported algorithms as well as the fee height. Also the list wil$
+Note that you always can call `lolMiner --list-algos` to get a list of all supported algorithms as well as the fee height. Also the list will inform you if the algorithms supports / requires the personalization option (--pers) that is required for some of the Equihash algorithms.
 
 
-The 2nd way to configure lolMiner is via the parameter **--coin (-c)**. This parameter does set more detailed settings for selected profiles$
+The 2nd way to configure lolMiner is via the parameter **--coin (-c)**. This parameter does set more detailed settings for selected profiles and allows special functions, e.g. algorithm switchers or combination of an algorithm with the right personalization.
 
 Available entries for --coin are:
 
@@ -69,18 +69,26 @@ Note that you always can call `lolMiner --list-coins` to get a list of all suppo
 
 ### Give the pool address, port and user name / wallet to mine on.
 
-The parameter to select the mining pool to connect to is given by **--pool**. Note that this option takes the address as well as the port in$
+The parameter to select the mining pool to connect to is given by **--pool**. Note that this option takes the address as well as the port in the format `<pool address>:<pool port>`.
 
-The user name or wallet will be passed with the parameter **--user**. In case you pool requires a password to log in you can add the optiona$
+The user name or wallet will be passed with the parameter **--user**. In case you pool requires a password to log in you can add the optional parameter **--pass**.
 
-**To configure fail-over pools** the options --pool --user and --pass can be passed multiple times to the miner. They will be processed in o$
+**To configure fail-over pools** the options --pool --user and --pass can be passed multiple times to the miner. They will be processed in order, so the first occurrence belongs to the primary connection, the second to the first fail-over and so on. When the miner looses connection to the primary pool too often (5 times in a short period of time), it will try to connect with the second set of credentials.
+
 
 ## One line examples
+
+Start to mine ETH on 2miners pool:
+
+`lolMiner --algo ETHASH --pool eth.2miners.com:2020 --user 0x155da78b788ab54bea1340c10a5422a8ae88142f.WorkerName`
+
+Start to mine ETC on 2miners pool:
+
+`lolMiner --algo ETCHASH --pool etc.2miners.com:1010 --user 0x155da78b788ab54bea1340c10a5422a8ae88142f.WorkerName`
 
 Start to mine Beam automatic Beam Hash II / III switcher on sunpool
 
 `lolMiner --coin BEAM --pool beam.sunpool.top:3334 --user 32f2e8765c2e8f5ea41becc5f397024c94d80cc5fc50ee917af23b260ecb3a5f.workerName`
-
 
 Start to mine Grin-C32 on 2Miners pool
 
@@ -88,5 +96,11 @@ Start to mine Grin-C32 on 2Miners pool
 
 or
 
-`lolMiner --coin GRIN-C32 --pool asia-grin.2miners.com:3030 --user 2aHR0cHM6Ly9ncmluLmJpdG1lc2guY29tL3d1Q3BLeW5kVllZanFQQm1ldHRCNWJjMjE2.wor$
+`lolMiner --coin GRIN-C32 --pool asia-grin.2miners.com:3030 --user 2aHR0cHM6Ly9ncmluLmJpdG1lc2guY29tL3d1Q3BLeW5kVllZanFQQm1ldHRCNWJjMjE2.workerName`
 
+Start mining BeamHash I with personalization for DEFIs on sunpool:
+
+`lolMiner -a BEAM-I --pers GrimmPOW --pool defis.sunpool.top:3334 --user 32f2e8765c2e8f5ea41becc5f397024c94d80cc5fc50ee917af23b260ecb3a5f.workerName`
+
+
+### Extra parameters (Dual Mining, Worker, Zombie-Mode, Dual Kernel CUDA, ...)
