@@ -20,7 +20,7 @@
 
 **--4g-alloc-size arg** arg sets the DAG size (in MByte) the miner is allowed to use on 4G cards. Can be a comma separated list of values for each card. Suggested values in Linux: 4080, 4078, 4076, 4074, 4072, 4070, 4068, 4064, 4062. The higher value the most performance.
 
-**--zombie-tune arg**  arg sets the Zomie tune mode, it can be auto or values from 0-16. When Zombie Mode is run it will inform after the auto tune, which is the optimal values, so it can be used as a parameter next time, avoiding the autotune time. Example:
+**--zombie-tune arg**  arg sets the Zombie tune mode, it can be auto or values from 0-16. When Zombie Mode is run it will inform after the auto tune, which is the optimal values, so it can be used as a parameter next time, avoiding the autotune time. Example:
 
 * First time run, with --4g-alloc-size 4080. 
 `lolMiner --algo ETHASH --pool eth.2miners.com:2020 --user 0x155da78b788ab54bea1340c10a5422a8ae88142f.WorkerName --4g-alloc-size 4080 --zombie-tune auto`
